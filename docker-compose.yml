@@ -1,6 +1,7 @@
 version: '3'
 services:
   signal-api:
+    container_name: signal-api
     image: alexv31/signal:api
     depends_on:
       - signal-db
@@ -26,9 +27,9 @@ services:
       - signal-network
     ports:
       - "4018:80"
-      - "4019:443"
 
   signal-db:
+    container_name: signal-db
     image: postgres:17
     restart: always
     networks:
@@ -39,7 +40,6 @@ services:
       - POSTGRES_PASSWORD=signal
     ports:
       - "5018:5432"
-      - "5019:443"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
